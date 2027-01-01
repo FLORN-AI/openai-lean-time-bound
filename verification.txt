@@ -1,0 +1,20 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+38571ba75c96527056200794ed3b1bca6df7b4e40b21961c6e7c132578e05c9a
+'Florn324.cone_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.time_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.angular_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.angular_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.phi_strict_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.no_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.finite_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.field_at_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.axis_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.axis_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.axis_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.axis_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.axis_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.limit_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Florn324.conditional_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+id,type,symbole,hypothese_ou_definition,source,page
+H01,orientation,T,T croît vers le passé. X croît vers le bord extérieur. Le temps orienté vers le futur est t = -T.,OpenAI-01(1).pdf §2.1,10
+H02,géométrie,theta,"theta appartient à la sphère unité S^2 munie de sa métrique ronde h. norm2(V) = h(V,V).",OpenAI-01(1).pdf §2.1,10
+H03,paramètres,"c2,b0",c2 > 0 et b0 > 0 sont deux constantes réelles. c2 désigne un seul coefficient.,OpenAI-01(1).pdf §2.1,10
+H04,fonction,F,"F(theta) = dot(a,theta) pour un vecteur unité fixe a dans R^3. N est le minimum et S_star le maximum de F.",OpenAI-01(1).pdf §2.1,10
+H05,champ,B,B(theta) = b0 * grad_h(F)(theta).,OpenAI-01(1).pdf §2.1,10
+H06,fonction,k,"k est lisse et axisymétrique, 0 <= k(theta) <= 1, k(N) = 0 et k = 1 hors d’une petite calotte autour de N.",OpenAI-01(1).pdf §2.1,10
+H07,équation 2.1,g,"Pour v = (u,r,Y) = (dT/ds,dX/ds,dtheta/ds), g(v,v) = -2*u*r + 2*(c2*X^2 + k(theta)*X)*u^2 + norm2(Y + u*B(theta)). Seuls les cônes de cette métrique locale sont prescrits.",OpenAI-01(1).pdf §2.1,10
+H08,convention,v,"Vecteur causal non nul si g(v,v) <= 0. Le cône passé est la fermeture de la composante causale u > 0, en excluant le vecteur nul. Un vecteur de lumière vérifie g(v,v) = 0.",OpenAI-01(1).pdf §2.1,10
+H09,notation,W,"Lorsque u > 0, W = Y/u est la vitesse angulaire en temps T.",OpenAI-01(1).pdf §2.1,10
+H10,domaine,X0,"Trajet causal dirigé vers le passé, continu et C^1 par morceaux, dans la zone du modèle avec X > 0. Au départ X = X0 > 0 et T = T0. Aucune hypothèse sur le trajet après la sortie de cette zone.",OpenAI-01(1).pdf §2.1,10
+H11,variante axiale,p,"Pour une variante distincte sur l’axe N, le membre droit de dX/dT est f(X,p) = c2*X^2 + p, où p est une constante réelle libre. Pour étudier les racines, X varie au voisinage de 0 des deux côtés.",OpenAI-01(1).pdf §2.1,11

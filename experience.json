@@ -1,0 +1,92 @@
+{
+  "started_at": "2027-01-01T07:33:43Z",
+  "finished_at": "2027-01-01T07:35:45.134293+00:00",
+  "status": "OK",
+  "investigation_status": "INCOMPLETE_OPERATIONAL",
+  "completion_quality": "PARTIAL",
+  "research_question": "Démontrer symboliquement, à partir exclusivement des hypothèses H01 à H10, que tout trajet causal dirigé vers le passé avec X₀ > 0 satisfait T − T₀ < 1/(c₂X₀). Vérifier chaque implication algébrique et différentielle, y compris le cas dégénéré dT/ds = 0. Rechercher systématiquement les contre-exemples admissibles. Distinguer les étapes formellement vérifiées, celles reposant sur un raisonnement du modèle de langage et celles qui demeurent non démontrées. Une vérification sur des exemples numériques ne constitue pas une preuve universelle.",
+  "generation": 324,
+  "source": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L848-L880",
+  "model": "gpt-6.3-astra",
+  "input_file": "FLORN-OpenAI-01-2.1.csv",
+  "findings_fr": [
+    {
+      "id": "F01",
+      "statement": "Sous les seules hypothèses H01 à H10, tout trajet causal dirigé vers le passé, issu de X₀ > 0, satisfait, en chaque point atteint avant de sortir de la zone du modèle, la borne renforcée 0 ≤ T − T₀ ≤ 1/(c₂X₀) − 1/(c₂X) < 1/(c₂X₀), y compris lorsque dT/ds = 0 sur certains segments.",
+      "interpretation": "La proposition demandée est démontrée dans son domaine exact. La quantité 1/X + c₂T fournit un potentiel monotone qui évite toute hypothèse supplémentaire de paramétrisation globale par T. Le caractère strict de la borne finale provient de 1/X > 0, et non d’une hypothétique causalité strictement temporelle.",
+      "evidence": "Démonstration. Posons u = T′(s), r = X′(s), Y = θ′(s), Q = ‖Y + uB‖²ₕ et A = c₂X² + k(θ)X. Par H02, Q ≥ 0. Par H03, H06 et H10, A ≥ c₂X² > 0. H07 et H08 donnent l’identité et l’inégalité 2u(r − c₂X²u) = −g(v,v) + 2k(θ)Xu² + Q ≥ 0. Pour u > 0, la division par 2u donne r ≥ c₂X²u. Cette dernière inégalité, continue en la tangente, reste vraie sur la fermeture du cône passé, donc également pour u = 0, comme détaillé en F02. H08 impose aussi u ≥ 0. Introduisons alors Φ(s) = 1/X(s) + c₂T(s). Comme X > 0, la règle de dérivation donne Φ′ = −r/X² + c₂u = −(r − c₂X²u)/X² ≤ 0. Sur chaque morceau C¹, Φ est donc décroissante au sens large ; la continuité de H10 permet de raccorder les morceaux. Ainsi 1/X + c₂T ≤ 1/X₀ + c₂T₀. En isolant T − T₀ et en utilisant c₂ > 0, on obtient T − T₀ ≤ 1/(c₂X₀) − 1/(c₂X). Le dernier terme soustrait est strictement positif en tout point de coordonnées finies avec X > 0, ce qui prouve l’inégalité stricte demandée. Enfin u ≥ 0 implique T ≥ T₀. Le calcul symbolique a donné des résidus exactement nuls pour la décomposition du cône, la dérivée du potentiel et le réarrangement aux extrémités.",
+      "support": "Les dix hypothèses H01–H10 ont été extraites du fichier, chacune présente exactement une fois et sans définition vide. H11 est exclue. La démonstration porte sur tous les trajets satisfaisant H10, et non sur un échantillon de trajectoires.",
+      "limitations": "Il s’agit d’une démonstration mathématique déductive dont les identités algébriques ont été contrôlées par calcul formel. Les implications d’ordre, le passage à la fermeture et l’application du théorème de monotonie ne constituent pas une preuve intégralement vérifiée par un assistant de preuve. Aucune conclusion n’est établie après la sortie du domaine H10."
+    },
+    {
+      "id": "F02",
+      "statement": "Sous H02, H03 et H06–H10, les seules tangentes non nulles du cône passé vérifiant dT/ds = 0 sont exactement les vecteurs (0,r,0) avec r > 0 ; une tangente radiale de signe négatif est lumineuse mais n’est pas dirigée vers le passé.",
+      "interpretation": "Le principal contre-exemple apparent est éliminé : un segment à T constant ne peut pas ramener X vers une valeur plus petite pour permettre ensuite une durée passée plus grande. Au contraire, il augmente X et diminue strictement le potentiel.",
+      "evidence": "Pour u = 0, H07 se réduit exactement à g(v,v) = ‖Y‖²ₕ. La causalité et la positivité définie de h forcent Y = 0. La métrique seule donne alors g((0,r,0),(0,r,0)) = 0 pour les deux signes de r, résultat confirmé symboliquement. Il reste donc à utiliser H08. Si (0,r,0) appartient au cône passé, il existe des tangentes causales (uₙ,rₙ,Yₙ) convergeant vers ce vecteur avec uₙ > 0. Pour chacune, rₙ ≥ Auₙ ≥ 0. Le passage à la limite donne r ≥ 0 ; le vecteur nul étant exclu, r > 0. Réciproquement, pour tout r > 0, considérons vε = (ε,r,−εB). Le calcul symbolique donne g(vε,vε) = 2Aε² − 2rε = 2ε(Aε − r). Pour 0 < ε < r/A, cette quantité est négative. Ces vecteurs sont causaux avec u > 0 et convergent vers (0,r,0). Ils établissent donc l’appartenance à la fermeture. Sur une telle tangente dégénérée, Φ′ = −r/X² < 0.",
+      "support": "Caractérisation ponctuelle de toutes les tangentes dans la zone X > 0. L’orientation est celle de H08, définie par fermeture de la composante u > 0.",
+      "limitations": "La caractérisation utilise impérativement la définition orientée du cône dans H08. Elle ne résulte pas de la seule équation g(v,v) ≤ 0. La convergence et les signes sont justifiés analytiquement, et non par le seul calcul symbolique."
+    },
+    {
+      "id": "F03",
+      "statement": "Pour toute tangente passée avec u > 0 dans le domaine H01–H10, la vitesse radiale vérifie exactement dX/dT = c₂X² + k(θ)X + ½‖W + B‖²ₕ − g(v,v)/(2u²) ; sa valeur minimale c₂X² n’est possible que si la tangente est lumineuse, k(θ) = 0 et W = −B.",
+      "interpretation": "Aucune stratégie angulaire admissible ne peut diminuer la croissance radiale en dessous de c₂X². Le champ B peut être compensé par W = −B, mais cette compensation ne produit jamais une contribution négative. Cette analyse exhaustive des signes exclut les contre-exemples admissibles sans recourir à une recherche numérique finie.",
+      "evidence": "Puisque Y = uW, la bilinéarité de h donne ‖Y + uB‖²ₕ = u²‖W + B‖²ₕ. Le calcul symbolique a vérifié l’identité de mise à l’échelle composante par composante et la décomposition 2u(r − Au) = −g + Q. En divisant par 2u² > 0, on obtient la formule annoncée. Les trois corrections à c₂X² sont non négatives : kX ≥ 0, ½‖W + B‖²ₕ ≥ 0 et −g/(2u²) ≥ 0. Leur somme est nulle si et seulement si chacune est nulle. Comme X > 0 et h est définie positive, cela équivaut à k = 0, W = −B et g = 0. La recherche analytique des possibilités de violation couvre donc toutes les vitesses angulaires, les directions lumineuses ou temporelles, les deux cas k = 0 et k > 0, ainsi que la frontière u = 0 examinée en F02.",
+      "support": "Toutes les tangentes de la composante u > 0, avec W = Y/u selon H09. Les cas u = 0 sont traités séparément en F02.",
+      "limitations": "H06 ne garantit pas que N soit l’unique zéro de k. La caractérisation des égalités est ponctuelle ; elle ne doit pas être interprétée comme une classification globale de tous les trajets extrémaux."
+    },
+    {
+      "id": "F04",
+      "statement": "Sur l’axe θ = N, la courbe lumineuse passée X(T) = X₀/[1 − c₂X₀(T − T₀)] réalise l’égalité dans la borne renforcée de F01 sur tout intervalle où elle demeure dans la zone du modèle et où 0 ≤ T − T₀ < 1/(c₂X₀).",
+      "interpretation": "Cette courbe est un cas extrémal, non un contre-exemple. Elle montre que la première inégalité supérieure de F01 ne peut pas être rendue strictement plus forte en général. Si le modèle autorise des prolongements axiaux arbitrairement grands, la borne finale est un supremum non atteint ; son optimalité globale dans une zone particulière reste conditionnelle.",
+      "evidence": "H04 fait de N un minimum de la fonction lisse F sur la sphère, donc gradₕF(N) = 0. Par H05, B(N) = 0 ; par H06, k(N) = 0. Prenons s = T, donc u = 1 et Y = 0. H07 devient g(v,v) = −2dX/dT + 2c₂X². Le choix dX/dT = c₂X² donne une tangente lumineuse passée. En posant d = T − T₀, la solution X = X₀/(1 − c₂X₀d) satisfait X(0) = X₀, X′ = c₂X², g = 0 et 1/X + c₂d = 1/X₀. Les quatre résidus symboliques correspondants sont exactement nuls. Lorsque X = mX₀ avec m > 1, la fraction de la borne temporelle atteinte vaut exactement 1 − 1/m, identité également contrôlée symboliquement. Elle tend vers 1 quand m tend vers l’infini, si le domaine autorise cette prolongation.",
+      "support": "Construction symbolique pour tout c₂ > 0 et X₀ > 0, avec θ initialement et constamment égale à N. Elle utilise H01–H10 uniquement, sans la variante H11.",
+      "limitations": "H10 ne précise pas l’étendue de la zone locale. L’existence de la courbe jusqu’à des valeurs arbitrairement grandes de X n’est donc pas garantie pour une zone donnée. La limite formelle X → +∞ n’est pas un point admissible à coordonnées finies."
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A01",
+      "finding": "F01",
+      "status": "CERTIFIED",
+      "identity": "Calcul exact : 2×u×(r − a×u) = −(−2×u×r + 2×a×u^2 + z) + z pour toutes valeurs de u, r, a, z — calcul sur les nombres écrits ici, sans lecture du fichier ; leur origine et leur sens ne sont pas certifiés"
+    },
+    {
+      "id": "A02",
+      "finding": "F01",
+      "status": "NOT_EXPRESSIBLE"
+    },
+    {
+      "id": "A03",
+      "finding": "F02",
+      "status": "CERTIFIED",
+      "identity": "Calcul exact : −2×u×r + 2×a×u^2 = 2×u×(a×u − r) pour toutes valeurs de a, u, r — calcul sur les nombres écrits ici, sans lecture du fichier ; leur origine et leur sens ne sont pas certifiés"
+    },
+    {
+      "id": "A04",
+      "finding": "F02",
+      "status": "NOT_EXPRESSIBLE"
+    },
+    {
+      "id": "A05",
+      "finding": "F03",
+      "status": "CERTIFIED",
+      "identity": "Calcul exact : (u×w + u×b)^2 = u^2×(w + b)^2 pour toutes valeurs de u, w, b — calcul sur les nombres écrits ici, sans lecture du fichier ; leur origine et leur sens ne sont pas certifiés"
+    },
+    {
+      "id": "A06",
+      "finding": "F03",
+      "status": "NOT_EXPRESSIBLE"
+    },
+    {
+      "id": "A07",
+      "finding": "F04",
+      "status": "NOT_EXPRESSIBLE"
+    },
+    {
+      "id": "A08",
+      "finding": "F04",
+      "status": "NOT_EXPRESSIBLE"
+    }
+  ],
+  "post_analysis": "Lean 4.19.0 / Mathlib v4.19.0"
+}
